@@ -78,6 +78,11 @@ class TestGlances(unittest.TestCase):
         self.assertTrue(gf.is_filtered({'name': '/usr/bin/python -m glances'}))
         self.assertFalse(gf.is_filtered({'noname': 'python'}))
         self.assertFalse(gf.is_filtered({'name': 'snake'}))
+        gf.filter = 'pid:42'
+        self.assertTrue(gf.is_filtered({'pid': 42}))
+        self.assertFalse(gf.is_filtered({'pid': 420}))
+        self.assertFalse(gf.is_filtered({'pid': None}))
+        self.assertFalse(gf.is_filtered({}))
         gf.filter = 'username:nicolargo'
         self.assertEqual(gf.filter, 'nicolargo')
         self.assertEqual(gf.filter_key, 'username')

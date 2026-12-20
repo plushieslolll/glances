@@ -179,6 +179,8 @@ class GlancesFilter:
             # in order to match it with the current regular expression
             if isinstance(process[key], list) and key == 'cmdline' and len(process[key]) > 0:
                 value = process[key][0]
+            elif key == 'pid' and isinstance(process[key], int):
+                value = str(process[key])
             elif isinstance(process[key], list):
                 value = ' '.join(process[key])
             else:
